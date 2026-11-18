@@ -867,10 +867,19 @@ function drawHat(pal, hatIdx, chickenX, chickenY, mode, frame, chickenIdx, sink)
   const hx = a.cx - 10 + bob;      // hat art was drawn around (0, 0) = PiCluck's head
   const hy = a.top - 2;
 
-  // Sheet: frame hat-{id} 16×10 na mesma caixa do arte de código
-  // (arte ocupa ≈ hx+3..hx+17 × hy-5..hy+4; HAT_DY senta a base na cabeça).
-  if (spr(HAT_IDS[hatIdx], cx + (hx + 2) * s, cy + (hy - 5 + HAT_DY[hatIdx]) * s,
-          16 * s, 10 * s)) return;
+  // Sheet: frame hat-* desenhada pela tinta real (ink), 1 px de sheet = 1 px
+  // de canvas com S=3. Centro no eixo da cabeça e base em hy+2; o tassel do
+  // grad desce HAT_TAIL abaixo disso. Sem frame → desenho de código abaixo.
+  const f = SPRITES.manifest && SPRITES.manifest.frames[HAT_IDS[hatIdx]];
+  if (f) {
+    const ink = f.ink || [0, 0, f.w, f.h];
+    const k = s / 3;
+    const w = ink[2] * k, h = ink[3] * k;
+    const hcx = cx + (hx + 10) * s;
+    const hby = cy + (hy + 2 + HAT_TAIL[hatIdx] + (sink || 0)) * s;
+    if (sprInk(HAT_IDS[hatIdx], ink,
+               Math.round(hcx - w / 2), Math.round(hby - h), w, h)) return;
+  }
 
   ctx.fillStyle = pal.fg;
   switch (hatIdx) {

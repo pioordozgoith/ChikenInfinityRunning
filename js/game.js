@@ -3359,8 +3359,10 @@ window.ChickenRunner = {
     return {
       state, score, deathT, speed, flash, season,
       night: nightTarget, cycle: cycleMode,
-      onGround: player.onGround, px: player.x, next,
+      onGround: player.onGround, ducking: player.ducking, px: player.x, next,
       eggs: stats.eggs, bank: bankEggs, activeHat,
+      combo: eggStreak, nearMisses: stats.nearMisses, shield: shieldCharges,
+      tutorial: { active: tutorial, step: tutStep },
       activeChicken, chickenName: CHICKENS[activeChicken].name
     };
   },

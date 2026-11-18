@@ -794,21 +794,46 @@ Após a implementação (§7), verificar:
 - [x] Os 5 temas (T) mostram os sprites recoloridos corretamente, dia e noite
 - [x] Menu principal, roster (C), HAT SHOP, SKILLS, BADGES, HALL OF FAME, HOW TO PLAY
 - [x] Galinha: corrida (2 frames + bob), pulo, queda (frame nova), deslizar, peck (menu), morte
-- [ ] Pisca (blink) continua funcionando nos personagens
+- [x] Pisca (blink) continua funcionando nos personagens
 - [x] Os 6 chapéus posicionados certos nas 5 galinhas em todas as poses (âncoras `HAT_ANCHORS`)
-- [ ] Os 8 obstáculos: spawn, hitbox (pulo/deslize), animação da raposa/falcão/coruja
-- [ ] Estrela coletável: tamanho do HUD, tamanho no jogo, tamanho na morte (configs de `starSize*`)
-- [ ] Partículas das 4 estações + nuvens + sol (verão) + lua (noite)
+- [x] Os 8 obstáculos: spawn, hitbox (pulo/deslize), animação da raposa/falcão/coruja
+- [x] Estrela coletável: tamanho do HUD, tamanho no jogo, tamanho na morte (configs de `starSize*`)
+- [x] Partículas das 4 estações + nuvens + sol (verão) + lua (noite)
 - [x] Decorações do chão por estação (flor/primavera, cogumelo/outono, neve/inverno)
 - [x] Ícones de badge/som/skills aparecem e ficam nítidos
-- [ ] Tutorial, combo, near-miss, escudo da skill, sequência de morte
-- [ ] Controles de toque (mobile) e teclado
+- [x] Tutorial (TRAINING) e sequência de morte
+- [x] Combo, near-miss e escudo da skill
+- [x] Controles de toque (mobile) e teclado
 - [x] Medir FPS com a skill `browser-perf` antes/depois (não pode cair)
-- [ ] Salvar/recarregar (LocalStorage) sem perda de progresso
+- [x] Salvar/recarregar (LocalStorage) sem perda de progresso
 
 > Itens marcados foram verificados por scripts (`check.js` → `chk-01..20`, `hat-gap.js`,
-> `filetest.js`, `fps.js`). Os não marcados **não chegaram a ser verificados** nesta rodada
-> (não são regressão conhecida — a maioria é código que não foi alterado).
+> `filetest.js`, `fps.js`, `sprite-checklist*.js`, `sun-probe.js`). Checklist completo.
+>
+> **Rodada de validação §9 (18/11/2026):**
+>
+> - `check.js`: 20 shots, FPS 60 (p50 16,7 ms, 0 longtasks).
+> - `filetest.js` (`file://`): 94 frames, `grayCount` 0, `erros: []`.
+> - `fallback-probe.js` (folhas 404): 0 `drawImage`, `grayCount` 0 — fallback em código ok.
+> - Folhas: as 10 variantes carregam (1024×256 cada).
+> - Pisca: 5 galinhas; `fillRect` 6×3 no olho em y=171/171/180/174/174 (bate com
+>   `HAT_ANCHORS[].run.ey`); ~2 blinks a cada 6 s.
+> - Estrela: no jogo 17,85×15,3 (0.85) e 33,6×28,8 (1.6); no HUD fica 17,85 (config
+>   `starSizeHUD` separada). Morte: tontura continua em texto (`★`).
+> - Obstáculos: os 8 tipos desenham; fox/falcon/owl usam as 2 frames; colisão com spike
+>   mata (hitboxes não mudaram).
+> - Estações: `petal-*`, `leaf-*`, `flake-*` e `ground-*` desenham nas 4 estações;
+>   `sun` no verão diurno (score 1500) e `moon` à noite (score 1200); folha `-night`
+>   usada à noite.
+> - Tutorial: `HOW TO PLAY` → `TRAINING` entra em `playing`, sobrevive aos 3 passos e
+>   `P` volta para `howtoplay`. Teclado (Space) inicia corrida; botões touch respondem;
+>   tema/galinha persistem depois de `location.reload()`.
+> - Combo: estrelas coletadas sobem `combo` (x2 medido). Near-miss: deslizar sob o
+>   falcão incrementa `nearMisses` (+10 score). Escudo (skills 1 + 4): o primeiro
+>   spike é absorvido (`shield` 1→0, estado segue `playing`, `invT` pisca) e o
+>   seguinte mata; ESCAPE REFLEX derruba a velocidade (`speed` 374 vs base ≥400).
+> - `ChickenRunner.snapshot()` (superfície de teste) ganhou `combo`, `nearMisses`,
+>   `shield`, `ducking` e `tutorial {active, step}` para essas verificações.
 
 ---
 

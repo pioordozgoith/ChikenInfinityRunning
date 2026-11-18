@@ -2958,11 +2958,11 @@ function drawScreens(pal, t) {
       drawText('CLASSIC BAREHEAD', fx + fw / 2, fy + 52, 1, pal.fg, { align: 'center', outline: pal.bg });
     } else {
       // Integer-scale zoom (2x) keeps the pixels crisp — grayCount stays 0.
-      // Center the art by its own bbox (HAT_BBOX): the old fixed (-42, +42)
+      // Center the art by its own bbox (hatBBox): the old fixed (-42, +42)
       // offset landed the cap ~21px right of the card center and drifted with
       // the active chicken's head anchor + run bob. frame=1 & chickenIdx=0
       // make the anchor deterministic (hx=0, hy=0) and bob-free.
-      const bb = HAT_BBOX[shopSelect];
+      const bb = hatBBox(shopSelect);
       const K = S * 2;                                // 6px per art px at 2x
       const areaTop = fy + 3, areaBot = fy + 73;      // inner frame top .. name row
       const artH = (bb[3] - bb[2]) * K;

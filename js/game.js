@@ -830,15 +830,30 @@ const HAT_BBOX = [
   [5, 16, -6, 2],   // 6: chef toque
 ];
 
-// Frames dos chapéus no sheet (mesma ordem de HATS) + ajuste vertical por estilo
-// (DY = quantos px de arte o chapéu sobe para a linha de base sentar na cabeça:
-//  grad tem a barbatana pendurada abaixo da base → 0; os demais terminam na
-//  base do frame → -3 em relação à âncora hy-5)
-const HAT_IDS = [null, 'grad', 'crown', 'ribbon', 'viking', 'top', 'chef'];
-const HAT_DY  = [0, 0, -3, -3, -3, -3, -3];
+// Frames dos chapéus no sheet (mesma ordem de HATS). O desenho usa o `ink`
+// do manifesto e escala 1:1 com o canvas em S=3; ver drawHat abaixo.
+const HAT_IDS  = [null, 'hat-grad', 'hat-crown', 'hat-ribbon',
+                  'hat-viking', 'hat-top', 'hat-chef'];
+// Unidades de arte que a tinta desce abaixo da base de contato (tassel do grad).
+const HAT_TAIL = [0, 3, 0, 0, 0, 0, 0];
+
+// Bbox da arte do sheet em unidades de arte, relativa à cabeça (hx/hy = 0):
+// centro em x=10 e base em y=2 (igual ao fallback de código). Usado no card
+// da loja para centralizar o chapéu; sem sheet, cai no HAT_BBOX.
+function hatBBox(idx) {
+  const f = SPRITES.manifest && SPRITES.manifest.frames[HAT_IDS[idx]];
+  if (!f) return HAT_BBOX[idx];
+  const ink = f.ink || [0, 0, f.w, f.h];
+  const wU = ink[2] / 3, hU = ink[3] / 3;
+  const bottom = 2 + HAT_TAIL[idx];
+  return [10 - wU / 2, 10 + wU / 2, bottom - hU, bottom];
+}
 
 // ---------- hats renderer (pure 1-bit whole-pixel) ----------
-function drawHat(pal, hatIdx, chickenX, chickenY, mode, frame, chickenIdx) {
+// `sink` = unidades de arte a descer a frame do sheet (0 no fallback). O sheet
+// do duck tem halo opaco acima da crista, então a base flutua ~2,5px; descer
+// 1 unidade fecha o vão só no caminho sprite.
+function drawHat(pal, hatIdx, chickenX, chickenY, mode, frame, chickenIdx, sink) {
   if (hatIdx <= 0 || hatIdx >= HATS.length) return;
   if (chickenIdx === undefined) chickenIdx = activeChicken;
   const s = S;

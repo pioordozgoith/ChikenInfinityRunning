@@ -1503,7 +1503,10 @@ function drawChicken(pal, x, yTop, mode, frame, blinkOn, chickenIdx, hatIdx) {
     const T0 = art && art.run && art.run[1];
     if (T0) { hY = spTop - T0[1] * S; hMode = 'run'; hFrame = 1; }
   }
-  drawHat(pal, hatIdx, x, hY, hMode, hFrame, chickenIdx);
+  // O halo do duck empurra o topo visual ~2,5px abaixo da âncora; sentar a frame
+  // 1 unidade no modo sprite (o fallback não tem halo e fica no lugar).
+  const sink = (mode === 'duck' && spTop !== false) ? 1 : 0;
+  drawHat(pal, hatIdx, x, hY, hMode, hFrame, chickenIdx, sink);
 }
 
 // ---------- collectible star (1-bit retro arcade star) ----------
